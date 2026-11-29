@@ -324,6 +324,21 @@ Quality nits (not scored): chemistry-lab answer starts with 'Yes' although the g
 Headline for the resume (state the limits): ~94-96% of 50 answerable questions answered correctly with the right source, 92% correct refusals (88% on near-miss), 100% of 11 off-topic/injection requests refused, 0 invented facts, 86 questions, one 23-section guide, questions written by the author and Claude.
 Limitations: one small guide; tests are phrase-matched; 'Who goes with' retrieval miss (dense k=5 would fix it but failed the pre-registered rule); no real school questions yet.
 
+## Grader fix after Experiment 10 (2026-11-19)
+Problem found by Afzaal: two correct answers were marked as cite/fact misses because the answer key accepted only one chunk or phrase ('How do I find out if my request got approved?' and 'Can colleges also request a tour?'). The assistant was not changed.
+Fix: expect can now be a list of acceptable phrases (any one counts); the two keys were widened (also the fact keys for the colleges question). New free script scripts/regrade_answers.py re-grades a saved answers file with the current keys, no Claude call.
+Honesty note: the keys were widened after seeing the result, so the ORIGINAL Exp 10 scores (47/50 cited, 48/50 fact) stay as the pre-registered result; the re-graded number is reported next to it, not instead of it. Retrieval/prompt unchanged, so the assistant stays at v1.0.
+Expected re-grade (stated before running): cited 49/50 and fact 49/50 for the Exp 10 file; the only remaining miss should be 'Who goes with our students during the tour?'.
+Re-grade result (2026-11-19, logs/answers_20261119_031331.jsonl, no Claude call): cited 49/50 (98%), fact 49/50 (98%). Matches the prediction. Changed grades: 'Can colleges also request a tour?' and 'How do I find out if my request got approved?' (both now pass). Remaining miss: 'Who goes with our students during the tour?' (retrieval miss). Pre-registered Exp 10 scores (47/50, 48/50) stay as the official result; 98% is the re-graded figure and is reported with that caveat.
+
+## Integration layer (2026-11-29)
+Goal: let schools ask questions from the request form. Path: React chat box -> Spring Boot (public endpoint, rate limits) -> this Python service. The Anthropic key and the shared secret stay on the server side.
+Done in this repo: app/service.py (only /ask and /health exposed, so nobody can change the documents; guide loaded at startup; /ask needs the X-Assistant-Token header when ASSISTANT_SERVICE_TOKEN is set); question length capped at 1000 characters; 69 tests pass.
+Done in the platform copy (separate repo): Spring Boot AssistantController/Service/RateLimitFilter (30 questions per IP per hour, 1000 per day for the whole site), 503 with a friendly message when the assistant is down, [n] citation markers removed before the school sees the answer; React AssistantChat on the request form and the tracking page.
+Checked: Python tests; React type-check, production build and a browser test with a fake backend (open, welcome, answer, 503, 429, Escape, mobile layout).
+NOT checked yet: the Java code was written without a compiler (Maven was unreachable from the workspace), so `mvn test` on the laptop is the first check; the full chain with the real assistant has not been run end to end.
+Known trade-offs: the welcome text exists twice (greeting.py and AssistantChat.tsx) and must be kept in sync; the same 500-character question limit is enforced in Spring, and 1000 in Python.
+
 ## Decisions
 - 2026-11-19: PRAYAS school assistant v1.0 FROZEN after Experiment 10 (dense k=3, plain refusals + contact line, no 'source' wording). Hybrid search measured and rejected. Next: integrate with the school form (React -> Spring Boot -> this FastAPI service). Further guide edits need a re-run.
 

@@ -53,7 +53,7 @@ def search(
 
 
 class AskRequest(BaseModel):
-    question: str = Field(min_length=1)
+    question: str = Field(min_length=1, max_length=1000)
     k: int = Field(default=3, ge=1, le=10)
     show_prompt: bool = False
 

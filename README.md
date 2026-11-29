@@ -1,6 +1,10 @@
 # PRAYAS Assistant
 
-RAG assistant for PRAYAS RDC. Scope so far: chunking (word and sentence based), Hugging Face embeddings, in-memory vector search, FastAPI `/ingest` and `/search`.
+A question-answering assistant for schools asking about the PRAYAS RDC (IIT Hyderabad) Campus Tour. It finds the relevant sections of a school guide (chunking, Hugging Face embeddings, in-memory cosine search) and has Claude answer only from them, with citations. When the guide does not cover a question it says so politely, and off-topic requests and prompt-injection attempts are declined. It is integrated into the PRAYAS campus tour platform's request form (see [Integration with the PRAYAS platform](#integration-with-the-prayas-platform)).
+
+Pipeline: question -> top 3 chunks (`BAAI/bge-small-en-v1.5`) -> Claude (`claude-haiku-5-5`) -> answer. Greetings, thanks and goodbyes get fixed replies without calling Claude.
+
+Tested on 86 questions with pass rules written before each run; every experiment, including the rejected ones, is logged in `PROJECT_LOG.md`.
 
 ## Setup (Windows PowerShell)
 
@@ -123,3 +127,26 @@ $env:HF_HUB_OFFLINE = "1"
 uvicorn app.demo:app --port 8000
 ```
 Open http://127.0.0.1:8000. It loads the school guide on the first question and uses Claude (key from `~/.secrets/claude-api-key`). Set `LLM_PROVIDER=dry_run` first to try the page without calling Claude. Stop with Ctrl+C.
+
+## Running as a service (for the school form)
+```
+$env:HF_HUB_OFFLINE = "1"
+$env:ASSISTANT_SERVICE_TOKEN = "choose-a-long-random-string"
+uvicorn app.service:app --host 127.0.0.1 --port 8001
+```
+Only `/ask` and `/health` are exposed. The guide loads at startup. When `ASSISTANT_SERVICE_TOKEN` is set, `/ask` needs the same value in an `X-Assistant-Token` header; the Spring Boot backend sends it. Leave it unset only for local experiments.
+
+## Integration with the PRAYAS platform
+
+In production use this service is not called by the browser. The PRAYAS Spring Boot backend sits in front of it:
+
+```
+School's browser -> Spring Boot backend -> this service (/ask) -> Claude API
+ (React chat box)   POST /api/v1/public/assistant/ask
+```
+
+- The backend sends `POST /ask` with `{"question": "..."}` and, when `ASSISTANT_SERVICE_TOKEN` is set, the `X-Assistant-Token` header. Use the same token value on both sides and set it only in the environment, never in code.
+- The backend applies the public rate limits (30 questions per IP per hour, 1000 per day site-wide), removes the `[n]` citation markers from the answer, and shows "The assistant is not available right now" if this service is down.
+- The backend talks to it over plain HTTP/1.1 at `http://127.0.0.1:8001` (`ASSISTANT_BASE_URL`). Java's default HTTP/2 upgrade handshake makes uvicorn drop the request body (422), so the client is pinned to HTTP/1.1.
+- Replies to schools are written in a friendly voice. The model replies internally with a fixed marker when it has no answer, and the code replaces it with: "Sorry, I don't have an answer to that. I can help with questions about the PRAYAS Campus Tour, like who can visit, how to apply, timings and lunch." followed by the contact line (`REFUSAL_CONTACT`).
+- The platform with this service included (in its `assistant-service/` folder) is the repository `PRAYAS-with-Integrated-Assistant`; its `INTEGRATION.md` explains how to run all three parts. Keep the two copies of this code in sync.
