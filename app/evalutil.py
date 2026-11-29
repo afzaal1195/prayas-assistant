@@ -33,7 +33,7 @@ def threshold_sweep(answerable: list[float], unanswerable: list[float], threshol
 def is_refusal(answer: str) -> bool:
     """True when the answer is the 'I can't find this in the documents' refusal (apostrophe style ignored)."""
     text = answer.lower().replace("’", "'")
-    return "find this in the documents" in text
+    return "find this in the documents" in text or "don't have an answer to that" in text
 
 
 def has_key(answer: str, keys: list[str]) -> bool:

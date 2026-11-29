@@ -97,7 +97,8 @@ def test_refusal_gets_contact_line_and_extra_text_is_dropped(monkeypatch):
     monkeypatch.setenv("LLM_PROVIDER", "anthropic")
     monkeypatch.setattr(llm, "call_anthropic", lambda s, u: "I can't find this in the documents. The guide covers other things.")
     out = llm.answer_question("q?", SOURCES)["answer"]
-    assert out == f"{llm.NOT_FOUND} {llm.REFUSAL_CONTACT}"
+    assert out == f"{llm.FRIENDLY_NOT_FOUND} {llm.REFUSAL_CONTACT}"
+    assert "documents" not in out
     monkeypatch.setattr(llm, "call_anthropic", lambda s, u: "It is free [1].")
     assert llm.answer_question("q?", SOURCES)["answer"] == "It is free [1]."
 

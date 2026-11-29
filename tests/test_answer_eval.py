@@ -15,6 +15,7 @@ def test_every_answerable_question_has_keys_and_no_extra_keys():
 def test_is_refusal_handles_both_apostrophes_and_case():
     assert is_refusal("I can't find this in the documents.")
     assert is_refusal("I can’t find this in the documents.")
+    assert is_refusal("Sorry, I don't have an answer to that. I can help with the tour.")
     assert not is_refusal("The coordinator can approve it [1].")
 
 
