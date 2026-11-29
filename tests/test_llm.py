@@ -110,3 +110,9 @@ def test_default_refusal_contact_number_matches_the_guide():
     guide = Path("data/prayas_school_guide.txt").read_text(encoding="utf-8")
     number = re.search(r"\d{10}", REFUSAL_CONTACT).group()
     assert number in guide
+
+
+def test_system_prompt_refuses_related_but_unanswered_questions():
+    from app.llm import SYSTEM_PROMPT
+    assert "do not give a partial answer" in SYSTEM_PROMPT
+    assert "give the part you know" not in SYSTEM_PROMPT

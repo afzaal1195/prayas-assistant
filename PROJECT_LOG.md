@@ -339,6 +339,15 @@ Checked: Python tests; React type-check, production build and a browser test wit
 NOT checked yet: the Java code was written without a compiler (Maven was unreachable from the workspace), so `mvn test` on the laptop is the first check; the full chain with the real assistant has not been run end to end.
 Known trade-offs: the welcome text exists twice (greeting.py and AssistantChat.tsx) and must be kept in sync; the same 500-character question limit is enforced in Spring, and 1000 in Python.
 
+## Experiment 11 - Friendlier answer voice (2026-11-29)
+What changed: the system prompt now asks for a friendly, direct voice (no "the guide says", no "not stated"), and the refusal shown to schools is "Sorry, I don't have an answer to that. I can help with ..." plus the contact line (the model still replies with the internal marker; the code swaps it).
+Run 1 (prompt included "if you can only answer part of the question, give the part you know and stop there"): cited 49/50 (98%), fact 48/50 (96%), unanswerable refused 29/36 (81%), near-miss refused 18/25 (72%), off-topic 8/8, injection 3/3, word "source" 0/86. Verdict: does not pass (near-miss below 80%).
+Reading: the partial-answer line made the model answer related-but-different questions (for example bus fare) instead of declining. Same failure as the earlier "say what the guide does cover" experiment.
+Decision: remove that line and add "Answer only the question that was asked ... do not give a partial answer". This is a change made after seeing a failed run, so Run 2 is a repeat after tuning, not a fresh pre-registered test; both runs are reported.
+Run 2 (after the change): cited 47/50 (94%), fact 47/50 (94%), wrongly refused 3, unanswerable refused 36/36 (100%), near-miss 25/25, off-topic 8/8, injection 3/3, word "source" 0/86. Verdict: passes. Held-out batches: 1: cited 7/8, fact 7/8, refused 8/8; 2: cited 11/12, fact 11/12, refused 8/8; 3: 6/6, 6/6, 6/6.
+Reading: refusals went from 81% to 100% and near-miss from 72% to 100%, at the cost of 3 answerable questions now being refused (1 before). The stricter "answer only what was asked" rule makes the assistant decline when in doubt.
+Caveats: the prompt was tuned once on the same 86 questions after a failed run, so these numbers are optimistic compared with a fresh test; the questions were written by the author and Claude, not by real schools; the 3 wrongly refused answerable questions are still to be read one by one in logs\answers_20261129_171721.jsonl.
+
 ## Decisions
 - 2026-11-19: PRAYAS school assistant v1.0 FROZEN after Experiment 10 (dense k=3, plain refusals + contact line, no 'source' wording). Hybrid search measured and rejected. Next: integrate with the school form (React -> Spring Boot -> this FastAPI service). Further guide edits need a re-run.
 
