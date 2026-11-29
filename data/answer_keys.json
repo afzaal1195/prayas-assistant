@@ -1,0 +1,22 @@
+{
+  "When does the lab open on weekdays?": ["8 AM"],
+  "Can I use the lab on Sunday?": ["shut", "closed", "not open", "cannot", "can't"],
+  "How far ahead do I need to reserve an instrument?": ["48 hours", "48"],
+  "What happens if I cancel my booking at the last minute?": ["50 percent", "50%"],
+  "How many reservations can one group have at once?": ["three", "3"],
+  "What training is needed before I can enter the lab?": ["2-hour", "two-hour", "2 hour", "safety training"],
+  "How long does my safety certificate last?": ["12 months", "one year", "1 year"],
+  "Can my friend from another college visit the lab?": ["invitation"],
+  "Who can approve a small purchase?": ["coordinator"],
+  "How many quotations are needed for an expensive purchase?": ["three", "3"],
+  "How long until ordered items arrive?": ["3 to 4 weeks", "3-4 weeks", "three to four"],
+  "Who do I tell when a machine breaks?": ["helpdesk"],
+  "How fast are urgent tickets handled?": ["2 hours", "two hours"],
+  "Where should I keep chemicals?": ["labelled cabinets", "labeled cabinets", "cabinets"],
+  "Can I eat lunch near the microscopes?": ["not allowed", "not permitted", "prohibited", "cannot", "can't"],
+  "How often should I back up my experiment results?": ["every week", "weekly", "each week"],
+  "How long are old backups retained?": ["2 years", "two years"],
+  "How early must I ask to attend a conference?": ["30 days", "thirty days"],
+  "When will I get my travel money back?": ["15 working days", "15 days", "fifteen"],
+  "Can I work in the lab at midnight?": ["written permission", "permission", "8 PM", "second person"]
+}

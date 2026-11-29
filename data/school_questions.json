@@ -1,0 +1,441 @@
+[
+ {
+  "q": "How much does the tour cost?",
+  "expect": "The tour is free",
+  "keys": [
+   "free"
+  ]
+ },
+ {
+  "q": "Do we need to pay any fee to visit the campus?",
+  "expect": "The tour is free",
+  "keys": [
+   "free"
+  ]
+ },
+ {
+  "q": "We have 600 students. Can all of them come together?",
+  "expect": "up to 500 students",
+  "keys": [
+   "500"
+  ]
+ },
+ {
+  "q": "What time does the tour start and end?",
+  "expect": "9:30 AM to 6 PM",
+  "keys": [
+   "6 PM",
+   "6:00 PM"
+  ]
+ },
+ {
+  "q": "Who can we call if we have a doubt?",
+  "expect": "9876543210",
+  "keys": [
+   "9876543210"
+  ]
+ },
+ {
+  "q": "Our visit is on the 20th. By when should we apply?",
+  "expect": "at least 3 days",
+  "keys": [
+   "3 days",
+   "three days"
+  ]
+ },
+ {
+  "q": "After applying, how long until we hear back?",
+  "expect": "within 1 day",
+  "keys": [
+   "1 day",
+   "one day",
+   "24 hours"
+  ]
+ },
+ {
+  "q": "Our students are in class 2. Can they come?",
+  "expect": "classes 1 to 12",
+  "keys": [
+   "1 to 12"
+  ]
+ },
+ {
+  "q": "Can students from an engineering college visit?",
+  "expect": "Bachelor",
+  "keys": [
+   "bachelor"
+  ]
+ },
+ {
+  "q": "Do we need to arrange our own bus?",
+  "expect": "own vehicle",
+  "keys": [
+   "own vehicle"
+  ]
+ },
+ {
+  "q": "What should the students carry with them?",
+  "expect": "water bottle",
+  "keys": [
+   "water bottle"
+  ]
+ },
+ {
+  "q": "can we chnage the student numbr after we apply",
+  "expect": "frozen from 2 days",
+  "keys": [
+   "2 days",
+   "two days"
+  ]
+ },
+ {
+  "q": "We already sent a request. Can we send another one for a different date?",
+  "expect": "only one open request",
+  "keys": [
+   "one request",
+   "cannot",
+   "can't"
+  ]
+ },
+ {
+  "q": "Can we see the chemistry lab?",
+  "expect": "subject to approval",
+  "keys": [
+   "approval"
+  ]
+ },
+ {
+  "q": "Do we need to download an app or make an account to request a tour?",
+  "expect": "public request form",
+  "keys": [
+   "request form",
+   "no account",
+   "not need"
+  ]
+ },
+ {
+  "q": "Is lunch available on campus?",
+  "expect": "payment basis",
+  "keys": [
+   "payment",
+   "pay"
+  ]
+ },
+ {
+  "q": "What details do we have to fill in the form?",
+  "expect": "phone number",
+  "keys": [
+   "address",
+   "phone"
+  ]
+ },
+ {
+  "q": "If Prayas wants to change our visit date, how will we know?",
+  "expect": "proposes a new date",
+  "keys": [
+   "tracking link"
+  ]
+ },
+ {
+  "q": "Can we choose which places we want to see?",
+  "expect": "choose the places you want to see",
+  "keys": [
+   "choose",
+   "places"
+  ]
+ },
+ {
+  "q": "We want to cancel our request. How do we do that?",
+  "expect": "cancel your request from your tracking link",
+  "keys": [
+   "tracking link"
+  ]
+ },
+ {
+  "q": "Can we move our visit to a later date after applying?",
+  "expect": "ask for a later date",
+  "keys": [
+   "later date",
+   "before a decision"
+  ]
+ },
+ {
+  "q": "We lost our tracking link. What now?",
+  "expect": "send you a new one",
+  "keys": [
+   "contact",
+   "new one",
+   "new link"
+  ]
+ },
+ {
+  "q": "How many meals should we enter for lunch?",
+  "expect": "meal head count",
+  "keys": [
+   "teachers",
+   "head count"
+  ]
+ },
+ {
+  "q": "How many teachers can come along with the students?",
+  "expect": "up to 20",
+  "keys": [
+   "20"
+  ]
+ },
+ {
+  "q": "What is the minimum gap between arrival and leaving?",
+  "expect": "at least 3 hours",
+  "keys": [
+   "3 hours"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "Can colleges also request a tour?",
+  "expect": [
+   "Bachelor",
+   "choose whether you are a school or a college"
+  ],
+  "keys": [
+   "bachelor",
+   "school or a college",
+   "school or college"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "If our request is approved, can we still send another one for next month?",
+  "expect": "approved tour has not yet taken place",
+  "keys": [
+   "cannot",
+   "can't",
+   "not yet"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "Do we have to give the vehicle number?",
+  "expect": "optional",
+  "keys": [
+   "optional"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "Until when can we change how many students are coming?",
+  "expect": "frozen from 2 days",
+  "keys": [
+   "2 days"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "Who goes with our students during the tour?",
+  "expect": "volunteers accompany",
+  "keys": [
+   "volunteer"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "Do we have to enter teacher details?",
+  "expect": "at least one accompanying teacher",
+  "keys": [
+   "at least one"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "Whom should I contact if I have a problem with the form?",
+  "expect": "Campus Tour Head",
+  "keys": [
+   "9876543210",
+   "Campus Tour Head"
+  ],
+  "heldout": true,
+  "batch": 1
+ },
+ {
+  "q": "How many days before the visit should we send the request?",
+  "expect": "at least 3 days",
+  "keys": [
+   "3 days"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Which classes can take part in the tour?",
+  "expect": "classes 1 to 12",
+  "keys": [
+   "1 to 12"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "What if we reach the campus before 9 in the morning?",
+  "expect": "cannot be before 9:30 AM",
+  "keys": [
+   "9:30"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Is the lunch free of cost?",
+  "expect": "payment basis",
+  "keys": [
+   "payment",
+   "pay",
+   "paid"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Who will be with us when we walk around the campus?",
+  "expect": "volunteers accompany",
+  "keys": [
+   "volunteer"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Can we ask for an earlier date after sending the request?",
+  "expect": "must be later than the date you first asked for",
+  "keys": [
+   "later"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "How do I find out if my request got approved?",
+  "expect": [
+   "Use your tracking link",
+   "Your tracking link shows the status of your request"
+  ],
+  "keys": [
+   "tracking link"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "What happens if more than 20 teachers want to come?",
+  "expect": "up to 20",
+  "keys": [
+   "20"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Can we cancel after the request is approved?",
+  "expect": "at any time before the tour is completed",
+  "keys": [
+   "tracking link",
+   "before the tour",
+   "yes"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Is a college group counted by courses or by classes?",
+  "expect": "A college adds each course",
+  "keys": [
+   "course"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Who should we ask about changing the headcount after the freeze?",
+  "expect": "contact Prayas directly",
+  "keys": [
+   "prayas"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Is the arrival time compulsory in the form?",
+  "expect": "if you wish, your expected arrival",
+  "keys": [
+   "optional",
+   "if you wish",
+   "not required",
+   "not compulsory",
+   "not mandatory"
+  ],
+  "heldout": true,
+  "batch": 2
+ },
+ {
+  "q": "Do we need to give an email address in the form?",
+  "expect": "phone number and email",
+  "keys": [
+   "email"
+  ],
+  "heldout": true,
+  "batch": 3
+ },
+ {
+  "q": "What is the largest number of students that can come?",
+  "expect": "up to 500 students",
+  "keys": [
+   "500"
+  ],
+  "heldout": true,
+  "batch": 3
+ },
+ {
+  "q": "Where will we find the reason if our request is not approved?",
+  "expect": "tracking link may show the reason",
+  "keys": [
+   "tracking link"
+  ],
+  "heldout": true,
+  "batch": 3
+ },
+ {
+  "q": "Do we have to bring our own lunch?",
+  "expect": "Bring your own lunch",
+  "keys": [
+   "own lunch",
+   "mess",
+   "food court"
+  ],
+  "heldout": true,
+  "batch": 3
+ },
+ {
+  "q": "Is it possible to visit for less than 3 hours?",
+  "expect": "at least 3 hours",
+  "keys": [
+   "3 hours"
+  ],
+  "heldout": true,
+  "batch": 3
+ },
+ {
+  "q": "Can we change the lunch count later?",
+  "expect": "the lunch count from your tracking link",
+  "keys": [
+   "tracking link"
+  ],
+  "heldout": true,
+  "batch": 3
+ }
+]

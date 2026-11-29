@@ -1,0 +1,59 @@
+# About Prayas
+Prayas RDC at IIT Hyderabad has 10 domains: PR and Outreach, Events, Hospitality and Logistics, Transport, Volunteer Coordination Unit, Educational Program Management, Web, Multimedia, Campus Tour, and Finance.
+
+# Campus tour program
+The Campus Tour domain arranges campus visits for students from rural and underprivileged schools. A school brings its students to IITH for a full-day visit. The visit includes the legacy room, the library, relevant labs and the sports complex.
+
+# People involved
+The faculty in-charge, the leads, the domain heads, their coordinators and the volunteers all use the system. Schools do not have staff accounts. Schools use the public request form in a normal browser.
+
+# What a school submits
+A school request must state the number of students and which school coordinators are coming. It must also say what the school wants to see, such as labs relevant to the students, and whether the school wants lunch.
+
+# Daily tour limit
+At most 3 tours can be approved on one day.
+
+# Headcount freeze
+A school can change its headcount from its tracking link until the freeze. The headcount is frozen from 2 days before the visit date. After that, a change must be made through Prayas directly.
+
+# Duplicate requests
+A school with a request that is still waiting for a decision cannot send another request. The school is pointed to its tracking link instead. A school whose tour is approved but not yet completed also cannot send another request. A request from a different person at the same school is also blocked, even if the phone number is different, because requests are matched by school as well as by contact phone.
+
+# Assigning coordinators and volunteers
+Coordinators and volunteers are assigned to a school based on their availability.
+
+# Volunteer for each school
+Many Prayas volunteers can accompany the school from arrival to departure, depending on the number of students. Schools come in their own vehicle. The assigned volunteer stays with the school for the whole tour.
+
+# Volunteer handover
+A volunteer may leave in the middle of a tour for other work, and another volunteer then takes over. A handover can happen any number of times in one tour.
+
+# Coordinator as volunteer
+A coordinator sometimes works as a volunteer when volunteers are unavailable because of academics or personal reasons.
+
+# Volunteer attendance photos
+Volunteers must submit photos as attendance at specific times so that their presence can be validated.
+
+# Lab visits
+Showing a lab to a school requires permission from the head of that department.
+
+# Classroom booking
+Any classroom needed for an activity must be booked from the respective authority.
+
+# Hospitality and Logistics approvals
+The Hospitality and Logistics coordinator assigns a volunteer to get the lab, mess, sports complex and classroom approvals done. The volunteer contacts the authorities to obtain them.
+
+# Approval proof
+The proof of an approval is a screenshot of the approval email. Uploading the screenshot is optional and is not required.
+
+# Venue approval
+The admin decides which venues need approval. Each venue is marked manually as needing approval or not.
+
+# Lunch from the mess
+Food from the mess needs approval from the hostel office first. After that the mess in-charge is contacted.
+
+# Staff login
+Staff sign in with an email address on the iith.ac.in domain. The staff sign-in page is titled Login.
+
+# Installable app
+The installable app is for staff only. Schools always use the public request form in a normal browser.

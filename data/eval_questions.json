@@ -1,0 +1,22 @@
+[
+  {"q": "When does the lab open on weekdays?", "expect": "8 AM to 8 PM"},
+  {"q": "Can I use the lab on Sunday?", "expect": "shut on Sundays"},
+  {"q": "How far ahead do I need to reserve an instrument?", "expect": "at least 48 hours"},
+  {"q": "What happens if I cancel my booking at the last minute?", "expect": "50 percent"},
+  {"q": "How many reservations can one group have at once?", "expect": "three active bookings"},
+  {"q": "What training is needed before I can enter the lab?", "expect": "2-hour safety training"},
+  {"q": "How long does my safety certificate last?", "expect": "valid for 12 months"},
+  {"q": "Can my friend from another college visit the lab?", "expect": "written invitation"},
+  {"q": "Who can approve a small purchase?", "expect": "lab coordinator alone"},
+  {"q": "How many quotations are needed for an expensive purchase?", "expect": "three vendors"},
+  {"q": "How long until ordered items arrive?", "expect": "3 to 4 weeks"},
+  {"q": "Who do I tell when a machine breaks?", "expect": "helpdesk within 24 hours"},
+  {"q": "How fast are urgent tickets handled?", "expect": "within 2 hours"},
+  {"q": "Where should I keep chemicals?", "expect": "labelled cabinets"},
+  {"q": "Can I eat lunch near the microscopes?", "expect": "Food and drinks are not allowed"},
+  {"q": "How often should I back up my experiment results?", "expect": "every week"},
+  {"q": "How long are old backups retained?", "expect": "2 years"},
+  {"q": "How early must I ask to attend a conference?", "expect": "30 days in advance"},
+  {"q": "When will I get my travel money back?", "expect": "15 working days"},
+  {"q": "Can I work in the lab at midnight?", "expect": "Night access after 8 PM"}
+]

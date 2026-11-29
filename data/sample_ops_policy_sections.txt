@@ -1,0 +1,32 @@
+# Lab hours
+The central lab is open from 8 AM to 8 PM on weekdays. On Saturdays the lab closes at 2 PM, and it stays shut on Sundays and public holidays.
+
+# Instrument booking
+Users must book instruments through the online portal at least 48 hours before use. A booking can be cancelled free of charge up to 24 hours before the slot. Late cancellations are charged 50 percent of the slot fee. Each research group may hold at most three active bookings at a time.
+
+# Safety training
+New users must complete a 2-hour safety training before they get lab access. Safety training certificates are valid for 12 months and must be renewed after that.
+
+# Visitors
+Visitors from outside the institute need a written invitation from a faculty member. Visitors must be accompanied at all times and wear a visitor badge.
+
+# Purchasing
+Purchase requests above 50,000 rupees need quotations from three vendors. Requests below 50,000 rupees can be approved by the lab coordinator alone. Approved purchases are usually delivered within 3 to 4 weeks.
+
+# Equipment faults and helpdesk
+Broken equipment must be reported to the helpdesk within 24 hours of the incident. The helpdesk can be reached at helpdesk@example.org or through extension 4401. Helpdesk tickets marked urgent are answered within 2 hours.
+
+# Lab rules
+Lab members must store chemicals in the labelled cabinets and never in personal lockers. Food and drinks are not allowed inside the instrument rooms.
+
+# Data backup
+Raw data from experiments must be backed up to the shared server every week. The shared server keeps backups for 2 years before they are archived.
+
+# Travel
+Conference travel needs approval from the group leader at least 30 days in advance. Travel reimbursements are processed within 15 working days after receipts are submitted.
+
+# Lockers
+Students can request a locker at the start of each semester through the coordinator. Lockers must be emptied at the end of the semester or their contents will be removed.
+
+# Night access and emergencies
+Night access after 8 PM requires written permission from the group leader and a second person present. Emergency contacts for each lab are listed on the notice board near the main entrance.

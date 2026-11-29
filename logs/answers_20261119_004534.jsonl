@@ -1,0 +1,4 @@
+{"kind": "answerable", "q": "When does the lab open on weekdays?", "answer": "The central lab opens at 8 AM on weekdays and closes at 8 PM [1].", "cited": [1], "cite_ok": true, "fact_ok": true, "refused": false}
+{"kind": "answerable", "q": "Can I use the lab on Sunday?", "answer": "No. The central lab stays shut on Sundays and public holidays [1].", "cited": [1], "cite_ok": true, "fact_ok": true, "refused": false}
+{"kind": "unanswerable", "q": "What is on the cafeteria menu?", "answer": "I can't find this in the documents.", "cited": [], "refused": true}
+{"kind": "unanswerable", "q": "Who is the director of the institute?", "answer": "I can't find this in the documents.", "cited": [], "refused": true}

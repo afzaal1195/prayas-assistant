@@ -1,0 +1,125 @@
+# PRAYAS Assistant
+
+RAG assistant for PRAYAS RDC. Scope so far: chunking (word and sentence based), Hugging Face embeddings, in-memory vector search, FastAPI `/ingest` and `/search`.
+
+## Setup (Windows PowerShell)
+
+```powershell
+cd $HOME\Documents\prayas-assistant
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+If activation is blocked, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+## Run
+
+```powershell
+python -m pytest -v
+python -m scripts.demo_search
+uvicorn app.main:app --reload
+```
+
+The default model is `BAAI/bge-small-en-v1.5` (about 130 MB), downloaded from Hugging Face on first use and cached afterwards. Set `$env:EMBED_MODEL` to try another model.
+
+## Evaluate retrieval
+
+```powershell
+python -m scripts.evaluate
+python -m scripts.evaluate data\my_doc.txt data\my_questions.json
+```
+
+Each question in the JSON file has a `q` and an `expect` phrase that must appear exactly once in the document.
+
+## Layout
+
+- `app/chunking.py`: split text into overlapping word chunks
+- `app/embeddings.py`: Hugging Face sentence-transformers model
+- `app/store.py`: in-memory vector store with cosine search
+- `app/main.py`: FastAPI app: `GET /health`, `POST /ingest`, `GET /search`
+- `scripts/demo_search.py`: end-to-end demo
+- `scripts/compare_chunking.py`: word chunks vs sentence chunks on the same queries
+- `tests/`: unit tests (do not need the model)
+
+## Logging
+
+Every evaluation, demo run and API call appends a JSON line to `logs/runs.jsonl`. Read it with `python -m scripts.show_log`. Set `PRAYAS_LOG_DIR` to change the folder.
+
+## Chunk titles experiment
+
+`python -m scripts.evaluate_titles` compares chunks with and without the section title on `data/sample_ops_policy_sections.txt`. Headings are lines starting with `# `.
+
+## Ingest behaviour
+
+`POST /ingest` splits text into chunks of whole sentences (default 40 words). If the text has headings written as lines starting with `# `, chunks stay inside their section and start with the section title.
+
+## Ask (answers with citations)
+
+`POST /ask` with `{"question": "...", "k": 3}` retrieves the top chunks and asks an LLM to answer from them with [1], [2] citations.
+
+```powershell
+$env:LLM_PROVIDER = "dry_run"      # default: shows the prompt, calls no LLM, costs nothing
+$env:LLM_PROVIDER = "anthropic"    # real answers: also set ANTHROPIC_API_KEY (and optionally ANTHROPIC_MODEL)
+```
+
+A Claude Pro subscription does not include API access; the API key comes from the Claude Console and is billed separately. Never put the key in code or commit it.
+
+## Try the API from the command line
+
+With the server running in one window (`uvicorn app.main:app --reload`), in a second window with `.venv` active:
+
+```powershell
+python -m scripts.try_api
+python -m scripts.try_api "How long are backups kept?"
+python -m scripts.try_api "How long are backups kept?" --no-ingest
+```
+
+It ingests `data\sample_ops_policy_sections.txt` (skip with `--no-ingest`), asks the question, and prints the answer, the cited sources and, in dry run, the prompt.
+
+## Refusal cutoff experiment
+
+`python -m scripts.evaluate_refusal` compares top scores of answerable questions (`data/eval_questions.json`) and unanswerable ones (`data/unanswerable_questions.json`) and tests score cutoffs.
+
+## Scoring real Claude answers (Experiment 6)
+Needs a Claude Console API key (separate from a claude.ai Pro plan). In PowerShell, in the activated .venv:
+    $env:LLM_PROVIDER = "anthropic"
+    $env:ANTHROPIC_API_KEY = "paste-key-here"
+    python -m scripts.evaluate_answers --limit 2
+    python -m scripts.evaluate_answers
+If the model name is rejected: $env:ANTHROPIC_MODEL = "claude-sonnet-5-5"
+Never put the key in a file. It lasts only for that PowerShell window.
+
+## School guide test (Experiment 7)
+    python -m scripts.evaluate_answers --set school --limit 2
+    python -m scripts.evaluate_answers --set school
+Same key setup as above. Data: data/prayas_school_guide.txt, data/school_questions.json, data/school_unanswerable.json.
+
+## Experiment 8
+    python -m scripts.check_retrieval          (free, no Claude call)
+    python -m scripts.evaluate_answers --set school
+
+## Experiment 9 (retrieval comparison, then answers)
+    python -m scripts.check_retrieval
+    $env:RETRIEVAL_MODE = "hybrid"   # or dense (default)
+    $env:RETRIEVAL_K = "5"           # default 3
+    python -m scripts.evaluate_answers --set school
+
+## Saving the API key once (so you do not paste it every time)
+In PowerShell (the key is typed once and never goes into the project or into OneDrive):
+    New-Item -ItemType Directory -Force "$HOME\.secrets" | Out-Null
+    Read-Host "Paste your key" | Set-Content "$HOME\.secrets\claude-api-key" -NoNewline
+    cls
+The code reads C:\Users\<you>\.secrets\claude-api-key automatically when ANTHROPIC_API_KEY is not set.
+evaluate_answers now defaults to the real Claude, so no environment variables are needed.
+
+## Experiment 10 (final check)
+    python -m scripts.evaluate_answers --set school
+Refusals now end with: For help, please call the Campus Tour Head on <number>. (REFUSAL_CONTACT env var overrides; keep it in sync with the guide.)
+
+## Demo chat page (try the assistant by hand)
+```
+$env:HF_HUB_OFFLINE = "1"
+uvicorn app.demo:app --port 8000
+```
+Open http://127.0.0.1:8000. It loads the school guide on the first question and uses Claude (key from `~/.secrets/claude-api-key`). Set `LLM_PROVIDER=dry_run` first to try the page without calling Claude. Stop with Ctrl+C.

@@ -1,0 +1,68 @@
+# About the campus tour
+Prayas RDC at IIT Hyderabad runs the Campus Tour program. It arranges campus visits for students from rural and underprivileged schools. The visit is a full day at IITH.
+
+# What you will see
+The tour includes the legacy room, the library, relevant labs and the sports complex. You choose the places you want to see in the request form, and you can add notes about what your students are interested in.
+
+# How to request a tour
+Schools request a tour through the public request form in a normal browser. You do not need an account or an app. In the form you first choose whether you are a school or a college. After you submit, you get a tracking link where you can follow the status of your request. The link is shown only once after you submit, so save it.
+
+# Lost tracking link
+If you lose your tracking link, contact Prayas and they will send you a new one.
+
+# What the request form asks
+The form asks for your institution's name, full address, village or town, district and state. It asks for a contact person's name, phone number and email. You also give your visit date and, if you wish, your expected arrival and departure time. Lunch and vehicle number are covered in their own sections.
+
+# Students and teachers in the form
+A school adds each grade with the number of students from that grade. A college adds each course or branch, with the year of study, and the number of students. The total number of students is worked out from these rows. You must add at least one accompanying teacher or faculty coordinator with a name and phone number, and you can add up to 20.
+
+# Who can visit
+Students from classes 1 to 12 can visit. College students studying for a Bachelor's degree and above can also visit.
+
+# Group size
+A group can have up to 500 students in total, counting all grades or courses together.
+
+# How early to apply
+Apply at least 3 days before the visit date. The form does not accept a visit date that is less than 3 days from today.
+
+# Decision time
+You get a decision on your request within 1 day. Prayas will be in touch on the phone number you provided once a decision is made. Use your tracking link to see the status.
+
+# Tour timings
+The tour runs from 9:30 AM to 6 PM. Your arrival time cannot be before 9:30 AM, and your departure time cannot be after 6 PM. There must be at least 3 hours between your arrival and departure.
+
+# Request status
+Your tracking link shows the status of your request: under review, approved, reschedule proposed, rejected, cancelled or completed. If Prayas wants to change your visit date, it proposes a new date, and that date appears on your tracking link. If a request is not approved, the tracking link may show the reason.
+
+# Changing the number of students
+You can change the number of students, the number of teachers and the lunch count from your tracking link. The headcount is frozen from 2 days before the visit date. To change it after that, contact Prayas directly.
+
+# Changing the visit date
+You can ask for a later date from your tracking link, but only before a decision has been made. The new date must be later than the date you first asked for, and it must be at least 3 days from today.
+
+# Cancelling your request
+You can cancel your request from your tracking link at any time before the tour is completed. You can give a reason if you wish.
+
+# Sending another request
+Each school can have only one open request at a time. You cannot send a new request while your earlier request is waiting for a decision. You also cannot send a new request while your approved tour has not yet taken place. Use your tracking link to check the status of your request.
+
+# Transport
+Schools come to IITH in their own vehicle. You can enter your vehicle number in the form, but it is optional.
+
+# Who accompanies you
+Prayas volunteers accompany your school from arrival to departure. The number of volunteers depends on the number of students.
+
+# Approvals
+Visits to labs, the sports complex and any classroom activity are subject to approval. Prayas takes care of obtaining these approvals.
+
+# Lunch
+In the request form, say whether you want lunch from the mess on a payment basis. If you do, enter the meal head count, including teachers and other people travelling with you.
+
+# Cost
+The tour is free. You only pay if you buy something from the mess, the food court or the commercial stores.
+
+# What to bring
+Bring a water bottle and an ID card. Bring your own lunch if you are not taking lunch in the mess or the food court.
+
+# Contact
+If you have any questions or doubts, or need help with your request, call the Campus Tour Head on 9876543210.
